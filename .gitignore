@@ -19,3 +19,13 @@ Thumbs.db
 .env
 *.env
 .local-env.ps1
+
+# Keep secrets and build output out of Git
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+__pycache__/
+.venv/
+node_modules/
