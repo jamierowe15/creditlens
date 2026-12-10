@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 # CreditLens: Credit Decisioning Platform
 
 A full-stack credit decisioning service: an applicant applies for a loan, a **rules engine**
@@ -16,7 +18,19 @@ and an **underwriter** resolves referred applications. Every decision is written
 | Operations | Spring Boot Actuator, Micrometer metrics (Prometheus format), correlation-id logging |
 | API docs | OpenAPI 3 + Swagger UI |
 
-## Features
+<!-- polish:toc:start -->
+## 📑 Contents
+
+- [Features](#-features)
+- [Run it (Windows)](#-run-it-windows)
+- [API](#-api)
+- [Decision policy (rules version 2026.11-v1)](#-decision-policy-rules-version-202611-v1)
+- [Project layout](#-project-layout)
+- [Roadmap](#-roadmap)
+- [License](#-license)
+<!-- polish:toc:end -->
+
+## ✨ Features
 
 - **Rules engine** (Strategy pattern): credit score bands, debt-to-income (including the new payment),
   loan-to-income, employment verification, minimum income. All rules run, so every reason is reported.
@@ -28,7 +42,7 @@ and an **underwriter** resolves referred applications. Every decision is written
   PII masked in logs and responses, parameterized queries, strict CORS, security headers,
   optimistic locking (`@Version`), validated correlation ids (no log injection).
 
-## Run it (Windows)
+## 🚀 Run it (Windows)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\run-dev.ps1
@@ -51,7 +65,7 @@ cd frontend; npm install; npm start    # http://localhost:4200
 
 Tests: `cd backend; mvn verify` then open `backend/target/site/jacoco/index.html`.
 
-## API
+## 🔌 API
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -63,7 +77,7 @@ Tests: `cd backend; mvn verify` then open `backend/target/site/jacoco/index.html
 | POST | `/api/decisions/preview` | What-if decision, nothing saved |
 | GET | `/api/stats` | Dashboard counts |
 
-## Decision policy (rules version 2026.11-v1)
+## 🔹 Decision policy (rules version 2026.11-v1)
 
 | Code | Outcome | Rule |
 |---|---|---|
@@ -79,7 +93,7 @@ Tests: `cd backend; mvn verify` then open `backend/target/site/jacoco/index.html
 
 Worst outcome wins: any Decline means DECLINED, otherwise any Refer means REFERRED, otherwise APPROVED.
 
-## Project layout
+## 📁 Project layout
 
 ```
 backend/   Spring Boot API   (decision/ = pure-Java engine, web/ = REST, service/ = use cases)
@@ -88,3 +102,20 @@ docs/      LECTURE.md, the full walkthrough of how and why everything works
 ```
 
 All applicants and data are fictional. This is a portfolio project and is not affiliated with any bank.
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Container images and a one-command deploy
+- [ ] Role-based access tests in CI
+- [ ] Usage dashboard with metrics and alerts
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
