@@ -26,6 +26,7 @@ and an **underwriter** resolves referred applications. Every decision is written
 - [API](#-api)
 - [Decision policy (rules version 2026.11-v1)](#-decision-policy-rules-version-202611-v1)
 - [Project layout](#-project-layout)
+- [Architecture diagram](#-architecture-diagram)
 - [Roadmap](#-roadmap)
 - [License](#-license)
 <!-- polish:toc:end -->
@@ -102,6 +103,21 @@ docs/      LECTURE.md, the full walkthrough of how and why everything works
 ```
 
 All applicants and data are fictional. This is a portfolio project and is not affiliated with any bank.
+
+<!-- polish:diagram -->
+## 🏗️ Architecture diagram
+
+```mermaid
+flowchart LR
+  UI["Angular 22 SPA: apply, live preview, underwriter queue"] -->|REST| API["Spring Boot 3.5 API"]
+  API --> ENG["Rules engine: score band, DTI, LTI, employment, income"]
+  ENG --> PR["Risk-based pricing: APR + monthly payment"]
+  API --> UW["Underwriter workflow: REFERRED only, note required"]
+  API --> AUD[("Append-only audit trail")]
+  API --> DB[("H2 / PostgreSQL 17 + Flyway")]
+  API --> OPS["Actuator + Prometheus metrics, correlation ids"]
+  API --> DOC["OpenAPI / Swagger UI"]
+```
 
 <!-- polish:roadmap -->
 ## 🗺️ Roadmap
