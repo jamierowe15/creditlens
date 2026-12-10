@@ -78,7 +78,7 @@ Tests: `cd backend; mvn verify` then open `backend/target/site/jacoco/index.html
 | POST | `/api/decisions/preview` | What-if decision, nothing saved |
 | GET | `/api/stats` | Dashboard counts |
 
-## 🔹 Decision policy (rules version 2026.11-v1)
+## 📜 Decision policy (rules version 2026.11-v1)
 
 | Code | Outcome | Rule |
 |---|---|---|
