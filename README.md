@@ -7,7 +7,7 @@ decides in milliseconds (APPROVED / REFERRED / DECLINED) with **explainable reas
 and an **underwriter** resolves referred applications. Every decision is written to an
 **append-only audit trail**.
 
-![CI](https://github.com/jamierowe15/creditlens/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/jamierowe15/creditlens/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/creditlens/actions/workflows/ci.yml)
 
 | Layer | Technology |
 |---|---|
